@@ -1,0 +1,223 @@
+{
+  "agy": {
+    "label": "Antigravity CLI",
+    "bin": "agy",
+    "app": "antigravity",
+    "vendor": "Google",
+    "can": [
+      "code",
+      "media",
+      "image"
+    ],
+    "models_cmd": ["agy", "models"],
+    "models_format": "tsv",
+    "quota_cmd": ["agy", "usage"],
+    "launch": [
+      "agy",
+      "--model",
+      "{model}"
+    ],
+    "trust": {
+      "Do you trust the contents of this project?": "Yes, I trust this folder"
+    },
+    "families": [
+      "gemini-neon",
+      "gemini-carbon",
+      "gemini-helium",
+      "gemini-hydrogen",
+      "gemini-flash",
+      "gemini-pro-orchestrator",
+      "gemini-pro-orchestrator-neon",
+      "claude-opus",
+      "claude-sonnet"
+    ],
+    "tiers": {
+      "fast": [
+        ["^gemini-(.*-)?helium-medium$", null],
+        ["^gemini-(.*-)?hydrogen-medium$", null],
+        ["^gemini-.*flash.*medium", null]
+      ],
+      "mid": [
+        ["^gemini-(.*-)?helium-high$", null],
+        ["^gemini-(.*-)?hydrogen-high$", null],
+        ["^gemini-.*flash.*high", null]
+      ],
+      "strong": [
+        ["^gemini-(.*-)?neon-high$", null],
+        ["^gemini-(.*-)?carbon-high$", null],
+        ["^gemini-(.*-)?helium-xhigh$", null],
+        ["^gemini-.*high$", null]
+      ],
+      "max": [
+        ["^gemini-(.*-)?neon-xhigh$", null],
+        ["^gemini-(.*-)?neon-high$", null],
+        ["^gemini-(.*-)?carbon-high$", null]
+      ]
+    },
+    "media_tiers": {
+      "fast": [
+        ["^gemini-(.*-)?carbon-low$", null],
+        ["^gemini-(.*-)?neon-low$", null]
+      ],
+      "mid": [
+        ["^gemini-(.*-)?carbon-medium$", null],
+        ["^gemini-(.*-)?neon-medium$", null]
+      ],
+      "strong": [
+        ["^gemini-(.*-)?neon-high$", null],
+        ["^gemini-(.*-)?carbon-high$", null]
+      ],
+      "max": [
+        ["^gemini-(.*-)?neon-high$", null],
+        ["^gemini-(.*-)?carbon-high$", null]
+      ]
+    }
+  },
+  "claude": {
+    "label": "Claude Code",
+    "bin": "claude",
+    "app": "claude-code",
+    "vendor": "Anthropic",
+    "can": [
+      "code"
+    ],
+    "models": [
+      "haiku",
+      "sonnet",
+      "opus",
+      "fable"
+    ],
+    "login_cmd": [
+      "claude",
+      "auth",
+      "status"
+    ],
+    "launch": [
+      "claude",
+      "--model",
+      "{model}",
+      "--effort",
+      "{effort}"
+    ],
+    "trust": {
+      "Trust this folder?": "Yes, I trust this folder",
+      "Trust this repository?": "Yes, I trust this repository"
+    },
+    "families": [
+      "haiku",
+      "sonnet",
+      "opus",
+      "fable"
+    ],
+    "tiers": {
+      "fast": [
+        ["^haiku$", "medium"]
+      ],
+      "mid": [
+        ["^sonnet$", "medium"]
+      ],
+      "strong": [
+        ["^opus$", "high"]
+      ],
+      "max": [
+        ["^fable$", "high"]
+      ]
+    }
+  },
+  "codex": {
+    "label": "Codex CLI",
+    "bin": "codex",
+    "app": "codex",
+    "vendor": "OpenAI",
+    "can": [
+      "code"
+    ],
+    "models_cmd": [
+      "codex",
+      "debug",
+      "models"
+    ],
+    "models_format": "codex",
+    "login_cmd": [
+      "codex",
+      "login",
+      "status"
+    ],
+    "launch": [
+      "codex",
+      "--no-daemon",
+      "-m",
+      "{model}",
+      "-c",
+      "model_reasoning_effort={effort}"
+    ],
+    "trust": {
+      "Trust this folder?": "Trust and continue"
+    },
+    "families": [
+      "gpt-luna",
+      "gpt-terra",
+      "gpt-sol",
+      "gpt-astra"
+    ],
+    "tiers": {
+      "fast": [
+        ["^gpt-[\\d.]+-luna$", "low"]
+      ],
+      "mid": [
+        ["^gpt-[\\d.]+-sol$", "medium"],
+        ["^gpt-[\\d.]+-terra$", "medium"],
+        ["^gpt-[\\d.]+-luna$", "high"]
+      ],
+      "strong": [
+        ["^gpt-[\\d.]+-astra$", "high"],
+        ["^gpt-[\\d.]+-sol$", "high"],
+        ["^gpt-[\\d.]+-luna$", "xhigh"]
+      ],
+      "max": [
+        ["^gpt-[\\d.]+-astra$", "xhigh"],
+        ["^gpt-[\\d.]+-sol$", "xhigh"],
+        ["^gpt-[\\d.]+-luna$", "max"]
+      ]
+    }
+  },
+  "opencode": {
+    "label": "OpenCode",
+    "bin": "opencode",
+    "app": "opencode",
+    "vendor": "several",
+    "can": [
+      "code"
+    ],
+    "models_cmd": ["opencode", "models"],
+    "models_format": "lines",
+    "launch": [
+      "env",
+      "OPENCODE_CONFIG_CONTENT={\"model\":\"{model}\"}",
+      "opencode",
+      "--standalone"
+    ],
+    "tiers": {},
+    "note": "Reaches several vendors with the user's own logins. Some are billed per token, and a Claude login used here is billed as extra usage. Ask the user which models to set."
+  },
+  "pi": {
+    "label": "Pi",
+    "bin": "pi",
+    "app": "pi",
+    "vendor": "several",
+    "can": [
+      "code"
+    ],
+    "models_cmd": ["pi", "--list-models"],
+    "models_format": "columns",
+    "launch": [
+      "pi",
+      "--model",
+      "{model}",
+      "--thinking",
+      "{effort}"
+    ],
+    "tiers": {},
+    "note": "Reaches several vendors with the user's own logins. Some are billed per token, and a Claude login used here is billed as extra usage. Ask the user which models to set."
+  }
+}
